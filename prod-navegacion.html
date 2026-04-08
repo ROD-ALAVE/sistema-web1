@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+</head>
+
+<body>
+    <!-- Navegación con details y summary -->
+    <details>
+        <summary style="cursor: pointer; padding: 10px; background-color: #f0f0f0; border: 1px solid #ccc;">
+            📁 Navegación - Versiones del Sistema
+        </summary>
+        <div style="padding: 15px; border: 1px solid #ccc; border-top: none;">
+            <div style="margin: 10px 0;">
+                <a href="productos.html">🔗 Versión Productos</a>
+                <div>productos.html</div>
+            </div>
+            <div style="margin: 10px 0;">
+                <a href="prod-blackbox.html">🔗 Versión Blackbox</a>
+                <div>prod-blackbox.html</div>
+            </div>
+            <div style="margin: 10px 0;">
+                <a href="prod-claude.html">🔗 Versión Claude</a>
+                <div>prod-claude.html</div>
+            </div>
+            <div style="margin: 10px 0;">
+                <a href="productos2.html">🔗 Versión Productos 2</a>
+                <div>productos2.html</div>
+            </div>
+        </div>
+    </details>
+
+    <h1>Gestión de Productos</h1>
+
+    <div>
+
+        <!-- Filtros de búsqueda -->
+        <div>
+            <label for="searchName">Buscar por nombre:</label>
+            <input type="text" id="searchName" placeholder="Ej: Laptop">
+            <button id="btnSearchName">Buscar</button>
+        </div>
+
+        <div>
+            <label for="searchCat">Buscar por categoría:</label>
+            <select id="searchCat">
+                <option value="">Todas las categorías</option>
+                <option value="Laptops">💻 Laptops</option>
+                <option value="Monitores">🖥️ Monitores</option>
+                <option value="Periféricos">⌨️ Periféricos</option>
+                <option value="Almacenamiento">💾 Almacenamiento</option>
+                <option value="Componentes">⚙️ Componentes</option>
+                <option value="Tablets">📱 Tablets</option>
+                <option value="Redes">🌐 Redes</option>
+                <option value="Impresoras">🖨️ Impresoras</option>
+                <option value="Accesorios">🪑 Accesorios</option>
+            </select>
+            <button id="btnSearchCat">Buscar</button>
+        </div>
+
+        <div>
+            <span>Ordenar por nombre:</span>
+            <button id="btnOrdenarAZ">🔤 A-Z</button>
+            <button id="btnOrdenarZA">🔤 Z-A</button>
+        </div>
+
+        <div>
+            <button onclick="document.getElementById('miDialog').showModal()">
+                Agregar Producto
+            </button>
+        </div>
+
+        <dialog id="miDialog">
+            <!-- Formulario para crear/editar producto -->
+            <h2>Formulario de Producto</h2>
+            <form id="formProducto">
+                <input type="hidden" id="productId">
+
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div>
+                    <label for="spec">Especificación:</label>
+                    <input type="text" id="spec" required>
+                </div>
+
+                <div>
+                    <label for="price">Precio:</label>
+                    <input type="number" id="price" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="cat">Categoría:</label>
+                    <input type="text" id="cat" required>
+                </div>
+
+                <div>
+                    <label for="icon">Ícono:</label>
+                    <input type="text" id="icon" placeholder="Ej: 💻" required>
+                </div>
+
+                <div>
+                    <label for="badge">Badge:</label>
+                    <input type="text" id="badge" placeholder="hot, new, sale">
+                </div>
+
+                <button type="button" id="btnActualizar" style="display: none;">Actualizar</button>
+                <button type="button" id="btnGuardar">Guardar</button>
+                <button onclick="document.getElementById('miDialog').close()" type="button" id="btnCancelar">
+                    Cancelar</button>
+            </form>
+        </dialog>
+
+        <!-- Tabla de productos -->
+        <h2>Tabla de productos</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ícono</th>
+                    <th>Nombre</th>
+                    <th>Especificación</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Badge</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos">
+                <!-- Los productos se cargarán aquí dinámicamente -->
+            </tbody>
+        </table>
+
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+        <script src="productos.js"></script>
+</body>
+
+</html>
