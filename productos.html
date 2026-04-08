@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+</head>
+
+<body>
+    <nav>
+        <div style="display: grid;grid-template-columns: repeat(4, 1fr);">
+            <div style="margin: auto;">
+                <a href="prod-navegacion.html" class="stat-n">Ir a la Version Prod-Navegacion</a>
+                <div class="stat-l">prod-navegacion.html</div>
+            </div>
+            <div style="margin: auto;">
+                <a href="prod-blackbox.html" class="stat-n">Ir a la Version Blackbox</a>
+                <div class="stat-l">prod-blackbox.html</div>
+            </div>
+            <div style="margin: auto;">
+                <a href="prod-claude.html" class="stat-n">Ir a la Version Claude</a>
+                <div class="stat-l">prod-claude.html</div>
+            </div>
+            <div style="margin: auto;">
+                <a href="productos2.html" class="stat-n">Ir a la Version Productos 2</a>
+                <div class="stat-l">productos2.html</div>
+            </div>
+        </div>
+    </nav>
+    <h1>Gestión de Productos</h1>
+
+    <div>
+
+        <!-- Filtros de búsqueda -->
+        <div>
+            <label for="searchName">Buscar por nombre:</label>
+            <input type="text" id="searchName" placeholder="Ej: Laptop">
+            <button id="btnSearchName">Buscar</button>
+        </div>
+
+        <div>
+            <label for="searchCat">Buscar por categoría:</label>
+            <select id="searchCat">
+                <option value="">Todas las categorías</option>
+                <option value="Laptops">💻 Laptops</option>
+                <option value="Monitores">🖥️ Monitores</option>
+                <option value="Periféricos">⌨️ Periféricos</option>
+                <option value="Almacenamiento">💾 Almacenamiento</option>
+                <option value="Componentes">⚙️ Componentes</option>
+                <option value="Tablets">📱 Tablets</option>
+                <option value="Redes">🌐 Redes</option>
+                <option value="Impresoras">🖨️ Impresoras</option>
+                <option value="Accesorios">🪑 Accesorios</option>
+            </select>
+            <button id="btnSearchCat">Buscar</button>
+        </div>
+
+        <div>
+            <span>Ordenar por nombre:</span>
+            <button id="btnOrdenarAZ">🔤 A-Z</button>
+            <button id="btnOrdenarZA">🔤 Z-A</button>
+        </div>
+
+        <div>
+            <button onclick="document.getElementById('miDialog').showModal()">
+                Agregar Producto
+            </button>
+        </div>
+
+        <dialog id="miDialog">
+            <!-- Formulario para crear/editar producto -->
+            <h2>Formulario de Producto</h2>
+            <form id="formProducto">
+                <input type="hidden" id="productId">
+
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" required placeholder="Nombre">
+                </div>
+
+                <div>
+                    <label for="spec">Especificación:</label>
+                    <input type="text" id="spec" required placeholder="Especificación">
+                </div>
+
+                <div>
+                    <label for="price">Precio:</label>
+                    <input type="number" id="price" step="0.5" required>
+                </div>
+
+                <div>
+                    <label for="cat">Categoría:</label>
+                    <input type="text" id="cat" required>
+                </div>
+
+                <div>
+                    <label for="icon">Ícono:</label>
+                    <input type="text" id="icon" placeholder="Ej: 💻" required>
+                </div>
+
+                <div>
+                    <label for="badge">Badge:</label>
+                    <input type="text" id="badge" placeholder="hot, new, sale">
+                </div>
+
+                <button type="button" id="btnActualizar" style="display: none;">Actualizar</button>
+                <button type="button" id="btnGuardar">Guardar</button>
+                <button onclick="document.getElementById('miDialog').close()" type="button" id="btnCancelar">
+                    Cancelar</button>
+            </form>
+        </dialog>
+
+        <!-- Tabla de productos -->
+        <h2>Tabla de productos</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ícono</th>
+                    <th>Nombre</th>
+                    <th>Especificación</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Badge</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos">
+                <!-- Los productos se cargarán aquí dinámicamente -->
+            </tbody>
+        </table>
+
+
+        <div>
+            <button onclick="document.getElementById('dialogForm').showModal()" type="button" id="btnNuevo">
+                Nuevo</button>
+        </div>
+
+        <dialog id="dialogForm">
+            <h1>Formulario de Registro</h1>
+
+            <form action="#" method="post" onsubmit="return validarFormulario(event)">
+
+                <!-- Nombre completo -->
+                <div>
+                    <label for="nombre">Nombre completo:</label><br>
+                    <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="50"
+                        placeholder="Ej: Juan Pérez"
+                        oninvalid="this.setCustomValidity('El nombre es requerido (mínimo 3 caracteres)')"
+                        oninput="this.setCustomValidity('')">
+                    <br><small>Mínimo 3 caracteres, máximo 50</small><br><br>
+                </div>
+
+                <!-- Correo electrónico -->
+                <div>
+                    <label for="email">Correo electrónico:</label><br>
+                    <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com"
+                        oninvalid="this.setCustomValidity('Ingresa un correo válido (ejemplo@correo.com)')"
+                        oninput="this.setCustomValidity('')">
+                    <br><small>Formato: nombre@dominio.com</small><br><br>
+                </div>
+
+                <!-- Teléfono -->
+                <div>
+                    <label for="telefono">Teléfono:</label><br>
+                    <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{9}" placeholder="123456789"
+                        oninvalid="this.setCustomValidity('Ingresa 9 dígitos numéricos')"
+                        oninput="this.setCustomValidity('')">
+                    <br><small>9 dígitos numéricos (ej: 123456789)</small><br><br>
+                </div>
+
+                <!-- Fecha de nacimiento -->
+                <div>
+                    <label for="fecha">Fecha de nacimiento:</label><br>
+                    <input type="date" id="fecha" name="fecha" required min="1920-01-01" max="2020-12-31"
+                        oninvalid="this.setCustomValidity('Selecciona una fecha válida')"
+                        oninput="this.setCustomValidity('')">
+                    <br><small>Debes ser mayor de edad</small><br><br>
+                </div>
+
+                <!-- Contraseña -->
+                <div>
+                    <label for="password">Contraseña:</label><br>
+                    <input type="password" id="password" name="password" required minlength="6" maxlength="20"
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}" placeholder="Mínimo 6 caracteres"
+                        oninvalid="this.setCustomValidity('La contraseña debe tener mínimo 6 caracteres, una mayúscula, una minúscula y un número')"
+                        oninput="this.setCustomValidity('')">
+                    <br><small>Mínimo 6 caracteres, una mayúscula, una minúscula y un número</small><br><br>
+                </div>
+
+                <!-- Confirmar contraseña -->
+                <div>
+                    <label for="confirmar">Confirmar contraseña:</label><br>
+                    <input type="password" id="confirmar" name="confirmar" required oninput="validarConfirmacion(this)">
+                    <br><small>Debe coincidir con la contraseña</small><br><br>
+                </div>
+
+                <!-- Género -->
+                <div>
+                    <label>Género:</label><br>
+                    <input type="radio" id="masculino" name="genero" value="masculino" required>
+                    <label for="masculino">Masculino</label>
+                    <input type="radio" id="femenino" name="genero" value="femenino">
+                    <label for="femenino">Femenino</label>
+                    <input type="radio" id="otro" name="genero" value="otro">
+                    <label for="otro">Otro</label>
+                    <br><small>Selecciona una opción</small><br><br>
+                </div>
+
+                <!-- País -->
+                <div>
+                    <label for="pais">País:</label><br>
+                    <select id="pais" name="pais" required oninvalid="this.setCustomValidity('Selecciona un país')"
+                        oninput="this.setCustomValidity('')">
+                        <option value="">Selecciona un país</option>
+                        <option value="Mexico">México</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Chile">Chile</option>
+                        <option value="Peru">Perú</option>
+                        <option value="España">España</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <br><small>Selecciona tu país</small><br><br>
+                </div>
+
+                <!-- Términos y condiciones -->
+                <div>
+                    <input type="checkbox" id="terminos" name="terminos" required
+                        oninvalid="this.setCustomValidity('Debes aceptar los términos y condiciones')"
+                        oninput="this.setCustomValidity('')">
+                    <label for="terminos">Acepto los <a href="#">términos y condiciones</a></label>
+                    <br><small>Debes aceptar para registrarte</small><br><br>
+                </div>
+
+                <!-- Botones -->
+                <div>
+                    <button type="submit">Registrarse</button>
+                    <button type="reset" onclick="document.getElementById('dialogForm').close()">Cancelar</button>
+                </div>
+
+            </form>
+        </dialog>
+
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.7.7/dist/axios.min.js"></script>
+        <script src="productos.js"></script>
+</body>
+
+</html>
