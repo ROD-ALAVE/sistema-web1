@@ -37,8 +37,8 @@ function renderizarTabla() {
             <td>${product.cat}</td>
             <td>${product.badge || '-'}</td>
             <td>
-                <button onclick="mostrarProducto(${product.id})">Editar</button>
-                <button onclick="eliminarProducto(${product.id})">Eliminar</button>
+                <button class="btn btn-primary btn-sm w-80 shadow-sm fw-bold fs-8" onclick="mostrarProducto(${product.id})">Editar</button>
+                <button class="btn btn-secondary btn-sm w-80 shadow-sm fw-bold fs-8" onclick="eliminarProducto(${product.id})">Eliminar</button>
             </td>
         </tr>
     `).join('');
